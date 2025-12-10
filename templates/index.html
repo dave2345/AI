@@ -1,0 +1,85 @@
+<!-- templates/index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Broken AI Web</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+  <div class="max-w-6xl mx-auto p-6">
+    <header class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-red-400">☠️ Broken AI Web</h1>
+        <p class="text-sm text-gray-400">Local learning assistant • Memory: <span id="memoryCount">{{ memory_count }}</span></p>
+      </div>
+      <div class="space-x-2">
+        <button id="checkOllamaBtn" class="px-3 py-1 bg-gray-700 rounded">Check Ollama</button>
+        <button id="exportBtn" class="px-3 py-1 bg-gray-700 rounded">Export Conv</button>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-12 gap-6">
+      <!-- Sidebar -->
+      <aside class="col-span-3 bg-gray-800 rounded p-4 space-y-4">
+        <div>
+          <label class="block text-sm text-gray-300 mb-1">Operation Mode</label>
+          <select id="modeSelect" class="w-full bg-gray-700 rounded p-2 text-gray-100">
+            <option value="ask">Ask Mode</option>
+            <option value="teach">Teach Mode</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm text-gray-300 mb-1">Quick Actions</label>
+          <div class="space-y-2">
+            <button id="teachFileBtn" class="w-full py-2 bg-green-600 rounded">Teach from File</button>
+            <input id="teachFileInput" type="file" class="hidden" />
+            <button id="learnUrlBtn" class="w-full py-2 bg-blue-600 rounded">Learn from URL</button>
+            <input id="urlInput" type="text" placeholder="https://example.com" class="w-full mt-2 p-2 rounded bg-gray-700 hidden" />
+            <button id="viewMemoryBtn" class="w-full py-2 bg-gray-700 rounded">View Memory</button>
+            <button id="conversationsBtn" class="w-full py-2 bg-gray-700 rounded">Conversations</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm text-gray-300 mb-1">Conversation</label>
+          <div class="space-y-2">
+            <button id="newConvBtn" class="w-full py-2 bg-yellow-600 rounded">New Conversation</button>
+            <button id="saveConvBtn" class="w-full py-2 bg-blue-500 rounded">Save Conversation</button>
+            <button id="loadConvBtn" class="w-full py-2 bg-indigo-600 rounded">Load Conversation</button>
+            <button id="deleteConvBtn" class="w-full py-2 bg-red-600 rounded">Delete Conversation</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Chat area -->
+      <section class="col-span-9 flex flex-col h-[70vh]">
+        <div id="chatWindow" class="flex-1 overflow-y-auto bg-gray-800 rounded p-4 space-y-3">
+          <!-- messages appended here -->
+        </div>
+
+        <div class="mt-4 flex items-center space-x-3">
+          <input id="userInput" type="text" placeholder="Type a message or teach text..." class="flex-1 p-3 rounded bg-gray-700" />
+          <button id="submitBtn" class="px-4 py-2 rounded bg-purple-600">Submit</button>
+          <button id="clearBtn" class="px-4 py-2 rounded bg-gray-600">Clear</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="modal" class="fixed inset-0 hidden items-center justify-center bg-black/60">
+    <div class="bg-gray-800 rounded p-6 w-3/4 max-w-2xl">
+      <div id="modalTitle" class="text-lg font-semibold mb-4">Modal</div>
+      <div id="modalBody" class="text-sm text-gray-300"></div>
+      <div class="mt-4 text-right">
+        <button id="modalClose" class="px-3 py-1 rounded bg-gray-600">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/main.js" defer></script>
+</body>
+</html>
